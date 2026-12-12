@@ -12,6 +12,7 @@ The repository contains only Markdown files.
 | `claude/rules/claude-code.md` | My engineering standards for Claude Code only |
 | `README.md` | The purpose of the repository, the file map, and the installation steps |
 | `LICENSE.md` | The full text of the CC0 1.0 license |
+| `.github/workflows/pr-title.yml` | The check that pull request titles follow Conventional Commits |
 
 ## Installation
 
