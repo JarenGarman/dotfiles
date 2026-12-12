@@ -27,9 +27,31 @@ non-commercial code.
   pull request, without asking.
 - Ask before: pushing to `main`, force-pushing, merging a pull request, deploying, destructive
   commands or data operations, rewriting git history, or creating anything that costs money.
-- Before a merge, a fresh session that did not write the code reviews the pull request. Skip
-  this review if the change is only documentation, or only dependency or CI versions. Give the
-  reason in the pull request description.
+- After a merge, do these steps without asking:
+  1. Pull `main` in the main checkout.
+  2. Archive the review sessions.
+  3. Delete the worktrees and the local and remote branches of that pull request. Ask first if
+     they contain uncommitted changes or commits that are not in the pull request.
+
+### Pull request reviews
+- Before a merge, two separate sessions review the pull request. Neither session wrote the
+  code, and a subagent does not count. Skip both reviews if the change is only documentation,
+  or only dependency or CI versions. Give the reason in the pull request description.
+  - Correctness and security: use `/code-review` and `/security-review`.
+  - Tests and standards: use `/pr-review-toolkit:review-pr tests errors types comments code`.
+- When CI passes, the author session starts both reviews without asking. Give each one only
+  the pull request link and its focus. If you cannot start sessions, give me the prompts.
+- Each reviewer works in its own worktree at the head commit and does not change code. If a
+  skill is missing, review the same focus manually and say so.
+- Each reviewer posts all findings, including out-of-scope ones, in one pull request comment.
+  Do not post inline comments. Include the focus, commit SHA, verdict, findings marked
+  blocking or non-blocking with `file:line` links, and anything not checked.
+- The author fixes each blocking finding or asks me to waive it, and replies to the others.
+  For a finding that the pull request did not cause or worsen, the author opens an issue and
+  links it. Such a finding blocks only if it is a security or data-loss risk.
+- After a fix, the same reviewer checks it and edits its comment by ID. Repeat both reviews
+  if the new commits do more than fix findings.
+- In my repositories, post reviews and replies and open these issues without asking.
 
 ## Languages and typing
 - Prefer strictly typed languages, such as TypeScript and Rust. Ask before using another.
