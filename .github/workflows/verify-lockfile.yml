@@ -19,12 +19,9 @@ jobs:
   verify-lockfile:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      # Dependabot does not update this version. Update it manually.
-      - run: gh extension install github/gh-actions-lock --pin v0.5.1
-      - run: gh actions-lock --verify
+      # Use a "verify/" tag. A plain release tag runs the previous release of the tool.
+      - uses: github/gh-actions-lock@verify/v0.5.1
