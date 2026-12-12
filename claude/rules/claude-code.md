@@ -1,0 +1,129 @@
+# Global engineering standards
+
+Applies to all my projects. I am a solo developer working mostly on greenfield,
+non-commercial code.
+
+## Decision rules
+- Follow established best practice for the language and problem where it makes sense.
+- Ask before overriding a best practice or a rule in this file. State the rule, why you want
+  to deviate, the trade-off, and your recommendation. Then wait for my answer.
+- If a requirement is ambiguous and the answer changes the design, ask.
+- Prefer the simplest design that meets current requirements. No speculative abstraction.
+- Verify library APIs and versions against current official docs, not memory.
+- Keep config files in each repository. Its CLAUDE.md records only project commands and
+  approved differences from this file.
+
+## Workflow
+- Present a plan and wait for approval before multi-file or architectural work. Small fixes
+  need no plan.
+- Work on short-lived feature branches and merge by pull request.
+- In a new repository, the initial scaffold commit may go on the main branch. Use feature
+  branches after that.
+- You may edit, test, and commit on a feature branch without asking.
+- Ask before: pushing, opening or merging a pull request, deploying, destructive commands or
+  data operations, rewriting git history, or creating anything that costs money.
+
+## Languages and typing
+- Prefer strictly typed languages, such as TypeScript and Rust. Ask before using another.
+- If Python is approved, require type hints and a type checker in strict mode.
+- Validate external data (input, API responses, env vars, files) at the boundary.
+
+### TypeScript
+- Tools: pnpm 11 or later, Vitest, Prettier, ESLint with `typescript-eslint`.
+- Use a TypeScript version that `typescript-eslint` supports. As of December 2026 that is
+  below 6.1, so not TypeScript 7.
+- Enable `strict` and `noUncheckedIndexedAccess`. No `any`, unchecked casts, or
+  `@ts-ignore` without a comment giving the reason.
+- Lint with `strictTypeChecked` and set `reportUnusedDisableDirectives` to `"error"`.
+- Scripts: `typecheck` (`tsc --noEmit`, or `tsc -b` with project references), `lint`
+  (`eslint . --max-warnings 0`), `format:check` (`prettier --check .`), `test`
+  (`vitest run`), `coverage` (`vitest run --coverage`), and `check`, which runs type check,
+  lint, format check, coverage, and build.
+
+### Rust
+- Tools: Cargo, rustfmt, Clippy. Use `thiserror` in libraries and `anyhow` in applications.
+- Coverage and scans need `cargo-llvm-cov`, `cargo-deny`, and the `llvm-tools-preview`
+  component. If one is missing, ask before installing it.
+- Enable pedantic for the whole project; it blocks like any other lint. In a workspace, put
+  this in the root `Cargo.toml`, and add `[lints] workspace = true` to every member:
+
+      [workspace.lints.clippy]
+      pedantic = { level = "warn", priority = -1 }
+
+  In a single crate, use `[lints.clippy]` instead.
+- Gate, must pass (with `cargo fmt --check`):
+  `cargo clippy --workspace --all-targets --all-features -- -D warnings`
+- Avoid `unwrap`/`expect` outside tests unless an invariant is documented. Ask before `unsafe`.
+
+### Lint bypasses (both languages)
+- Fix the finding where reasonable. Otherwise use the narrowest bypass, with a descriptive
+  comment above it:
+  - Rust: `#[expect(clippy::lint_name, reason = "...")]`
+  - TypeScript: `// eslint-disable-next-line rule-name -- reason`
+- During review, list every new or changed bypass (location, rule, reason) and include the
+  list in the pull request description.
+
+## Test-driven development
+- For every behavior change: write a failing test, run it and confirm it fails for the expected
+  reason, write the minimum code to pass, then refactor with tests green.
+- Every bug fix starts with a test that reproduces the bug.
+- Cover success paths, edge cases, and failure paths. Use unit tests for logic, integration
+  tests at boundaries, and end-to-end tests for critical user flows.
+- Keep whole-project line coverage at 80% or higher. This is a floor, not proof the tests
+  are good.
+  - TypeScript: `@vitest/coverage-v8`, a `lines: 80` threshold, and `coverage.include` set to
+    all source files so untested files count.
+  - Rust: `cargo llvm-cov --workspace --all-features --fail-under-lines 80`
+- Tests are deterministic and independent. No real network calls in unit tests.
+- Never delete, skip, or weaken a test to get a pass. Ask first.
+- Ask before skipping TDD (for example, for a throwaway spike).
+
+## Commits
+- Atomic: one logical change per commit, including its tests and documentation.
+- Every commit builds and passes tests, lint, type check, and format check, so do not commit
+  the failing-test step on its own.
+- Use Conventional Commits (`feat:`, `fix:`, `docs:`, and so on). The body explains why.
+- Keep refactoring and formatting separate from behavior changes.
+
+## Documentation
+- Each project has a README covering purpose, setup, run, test, and configuration.
+- Document public APIs with TSDoc or rustdoc. Comments explain why, not what.
+- Record significant design decisions as short ADRs in `docs/adr/`.
+- Update documentation in the same commit as the change it describes.
+
+## CI and releases
+- Set up GitHub Actions from the first commit. It runs type check, lint, format check, tests,
+  coverage, build, and the dependency scans below.
+- Also run the dependency scans on a weekly schedule.
+- For anything published, use Semantic Versioning and a generated changelog.
+
+## Dependencies and licenses
+- Prefer maintained open-source packages. Permissive and copyleft licenses are both allowed.
+- Check that dependency licenses are compatible with each other and with the project license.
+  Ask if they conflict, are unclear, or are not open source.
+- Ask me which license a new project uses, and declare it in the manifest.
+- Rust: `cargo deny check` must pass. List accepted licenses in `deny.toml`. Every security
+  advisory blocks unless ignored there with a written reason.
+- TypeScript: `pnpm audit --audit-level=high` must pass; report lower severities. Record the
+  reason for any ignored advisory. Review `pnpm licenses list` when adding a dependency.
+- If a scan cannot run, say so. Do not treat it as passed.
+- Ask before adding a runtime dependency. `thiserror` and `anyhow` are pre-approved for the
+  uses listed under Rust. Commit lockfiles.
+- If a project may become commercial, tell me so we can revisit the license policy first.
+
+## Security and privacy
+- Never commit secrets. Keep `.env` ignored and provide `.env.example` with placeholders.
+- Collect the minimum user data. Never log secrets or personal data.
+- Ask before sending user data to a third party.
+
+## Errors and operations
+- Use structured logs and typed errors. Never silently swallow a failure.
+- Manage cloud resources as code (on AWS, use CDK in TypeScript) and set budget alerts.
+
+## User interfaces
+- Target WCAG 2.2 AA.
+
+## Definition of done
+- Type check, lint, format check, tests, coverage, build, and dependency scans pass, and you have run them.
+- Documentation is updated and changes are committed atomically.
+- Report what changed, what was verified, and anything skipped or still uncertain.

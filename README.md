@@ -8,13 +8,14 @@ The repository contains only Markdown files.
 
 | File | Purpose |
 |---|---|
-| `claude/CLAUDE.md` | The single source of truth for my Claude instructions |
+| `claude/CLAUDE.md` | My personal instructions for claude.ai and Claude Code |
+| `claude/rules/claude-code.md` | My engineering standards for Claude Code only |
 | `README.md` | The purpose of the repository, the file map, and the installation steps |
 | `LICENSE.md` | The full text of the CC0 1.0 license |
 
 ## Installation
 
-Change the instructions only in `claude/CLAUDE.md`.
+Change the instructions only in this repository.
 
 ### claude.ai
 
@@ -23,14 +24,20 @@ Change the instructions only in `claude/CLAUDE.md`.
 3. Paste the text.
 4. Do these steps again after each change to `claude/CLAUDE.md`.
 
+Do not paste `claude/rules/claude-code.md`. That file applies only to Claude Code.
+
 ### Local Claude Code
 
-1. Make sure that `~/.claude/CLAUDE.md` does not exist. The `ln` command fails if the file exists.
-2. Replace `<repo>` with the absolute path of your clone.
-3. Run this command:
+Claude Code loads `~/.claude/CLAUDE.md` and the files in `~/.claude/rules/` in every project.
+
+1. If `~/.claude/CLAUDE.md` exists, move it to a backup location. The `ln` command fails if the file exists.
+2. Replace `<repo>` with the absolute path of your clone. If the path contains spaces, put quotation marks around it.
+3. Run these commands:
 
 ```bash
+mkdir -p ~/.claude/rules
 ln -s <repo>/claude/CLAUDE.md ~/.claude/CLAUDE.md
+ln -s <repo>/claude/rules/claude-code.md ~/.claude/rules/claude-code.md
 ```
 
 ### Cloud Claude Code
@@ -38,8 +45,9 @@ ln -s <repo>/claude/CLAUDE.md ~/.claude/CLAUDE.md
 Put these lines in the **Setup script** of the cloud environment:
 
 ```bash
-mkdir -p ~/.claude
+mkdir -p ~/.claude/rules
 curl -fsSL https://raw.githubusercontent.com/JarenGarman/dotfiles/main/claude/CLAUDE.md -o ~/.claude/CLAUDE.md
+curl -fsSL https://raw.githubusercontent.com/JarenGarman/dotfiles/main/claude/rules/claude-code.md -o ~/.claude/rules/claude-code.md
 ```
 
 ## License
