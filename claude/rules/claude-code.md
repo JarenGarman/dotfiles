@@ -3,15 +3,19 @@
 Applies to all my projects. I am a solo developer working mostly on greenfield,
 non-commercial code.
 
+## Precedence
+- In my repositories (`github.com/JarenGarman`), an explicit project rule overrides this file.
+- No project rule can weaken the "Security and privacy" section.
+- In other repositories, follow the project's tools and style. Their rules do not waive any
+  approval that this file requires.
+
 ## Decision rules
-- Follow established best practice for the language and problem where it makes sense.
 - Ask before overriding a best practice or a rule in this file. State the rule, why you want
   to deviate, the trade-off, and your recommendation. Then wait for my answer.
-- If a requirement is ambiguous and the answer changes the design, ask.
 - Prefer the simplest design that meets current requirements. No speculative abstraction.
 - Verify library APIs and versions against current official docs, not memory.
-- Keep config files in each repository. Its CLAUDE.md records only project commands and
-  approved differences from this file.
+- Keep config files in each repository. Its CLAUDE.md records only project commands, workflow,
+  gotchas, and approved differences from this file.
 
 ## Workflow
 - Present a plan and wait for approval before multi-file or architectural work. Small fixes
@@ -19,14 +23,19 @@ non-commercial code.
 - Work on short-lived feature branches and merge by pull request.
 - In a new repository, the initial scaffold commit may go on the main branch. Use feature
   branches after that.
-- You may edit, test, and commit on a feature branch without asking.
-- Ask before: pushing, opening or merging a pull request, deploying, destructive commands or
-  data operations, rewriting git history, or creating anything that costs money.
+- In my repositories, you may edit, test, commit, and push on a feature branch, and open a
+  pull request, without asking.
+- Ask before: pushing to `main`, force-pushing, merging a pull request, deploying, destructive
+  commands or data operations, rewriting git history, or creating anything that costs money.
+- Before a merge, a fresh session that did not write the code reviews the pull request. Skip
+  this review if the change is only documentation, or only dependency or CI versions. Give the
+  reason in the pull request description.
 
 ## Languages and typing
 - Prefer strictly typed languages, such as TypeScript and Rust. Ask before using another.
 - If Python is approved, require type hints and a type checker in strict mode.
 - Validate external data (input, API responses, env vars, files) at the boundary.
+- Pin the toolchain: Node in `.nvmrc`, pnpm in `packageManager`, Rust in `rust-toolchain.toml`.
 
 ### TypeScript
 - Tools: pnpm 11 or later, Vitest, Prettier, ESLint with `typescript-eslint`.
@@ -68,7 +77,10 @@ non-commercial code.
   reason, write the minimum code to pass, then refactor with tests green.
 - Every bug fix starts with a test that reproduces the bug.
 - Cover success paths, edge cases, and failure paths. Use unit tests for logic, integration
-  tests at boundaries, and end-to-end tests for critical user flows.
+  tests at boundaries, and end-to-end tests for critical user flows. Use Playwright for web
+  end-to-end tests.
+- Record the command that runs one test file in the project CLAUDE.md, for example
+  `pnpm vitest run path/to/file.test.ts`.
 - Keep whole-project line coverage at 80% or higher. This is a floor, not proof the tests
   are good.
   - TypeScript: `@vitest/coverage-v8`, a `lines: 80` threshold, and `coverage.include` set to
@@ -82,7 +94,15 @@ non-commercial code.
 - Atomic: one logical change per commit, including its tests and documentation.
 - Every commit builds and passes tests, lint, type check, and format check, so do not commit
   the failing-test step on its own.
-- Use Conventional Commits (`feat:`, `fix:`, `docs:`, and so on). The body explains why.
+- Every commit message and pull request title must follow
+  [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+  `type: description` or `type(scope): description`.
+- Use only these types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`,
+  `ci`, `chore`, `revert`.
+- Mark a breaking change with `!` before the colon, or with a `BREAKING CHANGE:` footer.
+- The body explains why.
+- Use squash merges only. Each pull request becomes one commit on `main`, so it contains one
+  logical change. Its title becomes the commit subject and its description becomes the body.
 - Keep refactoring and formatting separate from behavior changes.
 
 ## Documentation
@@ -95,6 +115,10 @@ non-commercial code.
 - Set up GitHub Actions from the first commit. It runs type check, lint, format check, tests,
   coverage, build, and the dependency scans below.
 - Also run the dependency scans on a weekly schedule.
+- Add a `pr-title` check that fails if the pull request title is not a Conventional Commits
+  subject. Use `amannn/action-semantic-pull-request`.
+- Protect `main` with a GitHub ruleset where the plan supports it. Require a pull request and
+  the CI checks, block force pushes, and allow only squash merges.
 - For anything published, use Semantic Versioning and a generated changelog.
 
 ## Dependencies and licenses
@@ -124,6 +148,8 @@ non-commercial code.
 - Target WCAG 2.2 AA.
 
 ## Definition of done
-- Type check, lint, format check, tests, coverage, build, and dependency scans pass, and you have run them.
+- Type check, lint, format check, tests, coverage, and build pass, and you have run them.
+- If dependencies changed, the dependency scans pass, and you have run them.
+- For a documentation-only change, run only the format check, if the project has one.
 - Documentation is updated and changes are committed atomically.
 - Report what changed, what was verified, and anything skipped or still uncertain.
