@@ -15,6 +15,8 @@ The repository contains only Markdown files and Git and GitHub configuration.
 | `LICENSE.md` | The full text of the CC0 1.0 license |
 | `.github/dependabot.yml` | The weekly Dependabot version updates for GitHub Actions |
 | `.github/workflows/pr-title.yml` | The check that pull request titles follow Conventional Commits |
+| `.github/workflows/verify-lockfile.yml` | The check that the lockfile agrees with the workflows |
+| `.github/workflows/actions.lock` | The locked commit of each GitHub Action. `gh actions-lock` generates this file. |
 
 ## Installation
 

@@ -1,0 +1,27 @@
+name: Verify lockfile
+
+# This check fails if actions.lock does not agree with the workflows, or if GitHub no longer
+# accepts a locked commit.
+on:
+  # There is no path filter, because a required check must report on every pull request.
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-lockfile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # Use a "verify/" tag. A plain release tag runs the previous release of the tool.
+      - uses: github/gh-actions-lock@verify/v0.5.1
