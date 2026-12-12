@@ -10,6 +10,7 @@ The repository contains only Markdown files.
 |---|---|
 | `claude/CLAUDE.md` | The single source of truth for my Claude instructions |
 | `README.md` | The purpose of the repository, the file map, and the installation steps |
+| `LICENSE.md` | The full text of the CC0 1.0 license |
 
 ## Installation
 
@@ -40,3 +41,8 @@ Put these lines in the **Setup script** of the cloud environment:
 mkdir -p ~/.claude
 curl -fsSL https://raw.githubusercontent.com/JarenGarman/dotfiles/main/claude/CLAUDE.md -o ~/.claude/CLAUDE.md
 ```
+
+## License
+
+This repository uses the [CC0 1.0 Universal](LICENSE.md) license.
+You can use, change, and share the contents without conditions.
