@@ -115,6 +115,11 @@ non-commercial code.
 - Set up GitHub Actions from the first commit. It runs type check, lint, format check, tests,
   coverage, build, and the dependency scans below.
 - Also run the dependency scans on a weekly schedule.
+- Lock GitHub Actions with the `github/gh-actions-lock` extension for `gh`. Run
+  `gh actions-lock`, commit `.github/workflows/actions.lock`, and run
+  `gh actions-lock --verify` in CI. If the extension is missing, ask before installing it.
+- The lockfile does not cover reusable workflows from other repositories. Pin each one to a
+  full commit SHA, with the version in a comment on the same line.
 - Add a `pr-title` check that fails if the pull request title is not a Conventional Commits
   subject. Use `amannn/action-semantic-pull-request`.
 - Protect `main` with a GitHub ruleset where the plan supports it. Require a pull request and
@@ -132,7 +137,16 @@ non-commercial code.
   reason for any ignored advisory. Review `pnpm licenses list` when adding a dependency.
 - If a scan cannot run, say so. Do not treat it as passed.
 - Ask before adding a runtime dependency. `thiserror` and `anyhow` are pre-approved for the
-  uses listed under Rust. Commit lockfiles.
+  uses listed under Rust.
+- Commit lockfiles. CI must fail if a lockfile is missing or out of date. Pass `--locked` to
+  Cargo commands that resolve dependencies. pnpm does this check in CI by default, but only if
+  `pnpm-lock.yaml` exists.
+- In each repository, enable Dependabot alerts and security updates. Add
+  `.github/dependabot.yml` with weekly version updates for every ecosystem in use, such as
+  `github-actions`, `npm` (which includes pnpm), `cargo`, and `rust-toolchain`.
+- Set `commit-message.prefix` for each ecosystem, `ci` for `github-actions` and `build` for the
+  others, so that Dependabot pull requests pass the `pr-title` check.
+- Report any dependency that Dependabot cannot update, and update it manually.
 - If a project may become commercial, tell me so we can revisit the license policy first.
 
 ## Security and privacy
