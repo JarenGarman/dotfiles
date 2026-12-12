@@ -116,8 +116,10 @@ non-commercial code.
   coverage, build, and the dependency scans below.
 - Also run the dependency scans on a weekly schedule.
 - Lock GitHub Actions with the `github/gh-actions-lock` extension for `gh`. Run
-  `gh actions-lock`, commit `.github/workflows/actions.lock`, and run
-  `gh actions-lock --verify` in CI. If the extension is missing, ask before installing it.
+  `gh actions-lock` and commit `.github/workflows/actions.lock`. If the extension is missing,
+  ask before installing it.
+- Verify the lockfile in CI with the `github/gh-actions-lock` action. Use its latest
+  `verify/v*` tag, because Dependabot can update that tag.
 - The lockfile does not cover reusable workflows from other repositories. Pin each one to a
   full commit SHA, with the version in a comment on the same line.
 - Add a `pr-title` check that fails if the pull request title is not a Conventional Commits
