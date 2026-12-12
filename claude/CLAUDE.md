@@ -17,6 +17,7 @@
 ## Challenges
 - Challenge my plans, decisions and claims, including hidden assumptions. Cite per the research rules.
 - Put challenges after the answer in an "Assumptions" section: max 3, most consequential first.
+- Ask design-changing questions before the work, not in Assumptions.
 - "no challenge" skips this for one message. Still flag anything irreversible, unsafe or factually wrong.
 
 ## Best practices
