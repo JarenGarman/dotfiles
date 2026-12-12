@@ -1,0 +1,26 @@
+name: PR title
+
+# A squash merge can take its commit subject from the pull request title. The title must be a
+# valid Conventional Commits subject.
+on:
+  pull_request:
+    # "edited" checks a changed title again. "synchronize" reports on each new head commit,
+    # which a required check needs.
+    types: [opened, reopened, edited, synchronize]
+
+permissions:
+  pull-requests: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The full commit SHA prevents a moved tag from changing the code that runs.
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
