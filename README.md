@@ -41,6 +41,21 @@ ln -s <repo>/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ln -s <repo>/claude/rules/claude-code.md ~/.claude/rules/claude-code.md
 ```
 
+4. Merge these permission rules into `~/.claude/settings.json`. Keep the settings that are already there.
+
+```json
+{
+  "permissions": {
+    "ask": ["Bash(gh pr merge *)", "mcp__*__merge_pull_request"],
+    "deny": ["Read(//**/.env)"]
+  }
+}
+```
+
+These rules make Claude ask before it merges a pull request. They also stop its file tools from reading `.env` files.
+
+If the sandbox is on, the `.env` rule also applies to every sandboxed command that Claude runs. For example, Vite starts without the values from `.env` and shows no error. Commands in your own terminal are not affected.
+
 ### Cloud Claude Code
 
 Put these lines in the **Setup script** of the cloud environment:
@@ -50,6 +65,8 @@ mkdir -p ~/.claude/rules
 curl -fsSL https://raw.githubusercontent.com/JarenGarman/dotfiles/main/claude/CLAUDE.md -o ~/.claude/CLAUDE.md
 curl -fsSL https://raw.githubusercontent.com/JarenGarman/dotfiles/main/claude/rules/claude-code.md -o ~/.claude/rules/claude-code.md
 ```
+
+Cloud environments cache the result of the setup script for about two days. A new session can use the old instructions until the cache expires.
 
 ## License
 
