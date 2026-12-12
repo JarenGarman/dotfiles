@@ -13,6 +13,7 @@ The repository contains only Markdown files and Git and GitHub configuration.
 | `.claude/CLAUDE.md` | Project instructions for work on this repository |
 | `README.md` | The purpose of the repository, the file map, and the installation steps |
 | `LICENSE.md` | The full text of the CC0 1.0 license |
+| `.github/dependabot.yml` | The weekly Dependabot version updates for GitHub Actions |
 | `.github/workflows/pr-title.yml` | The check that pull request titles follow Conventional Commits |
 
 ## Installation

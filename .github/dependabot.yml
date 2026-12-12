@@ -1,0 +1,10 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # The pr-title check fails if the title has no Conventional Commits type.
+    commit-message:
+      prefix: ci
