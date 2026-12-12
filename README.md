@@ -2,7 +2,7 @@
 
 This repository contains my personal instructions for Claude.
 The instructions apply to claude.ai and to Claude Code.
-The repository contains only Markdown files.
+The repository contains only Markdown files and Git and GitHub configuration.
 
 ## Files
 
@@ -10,6 +10,7 @@ The repository contains only Markdown files.
 |---|---|
 | `claude/CLAUDE.md` | My personal instructions for claude.ai and Claude Code |
 | `claude/rules/claude-code.md` | My engineering standards for Claude Code only |
+| `.claude/CLAUDE.md` | Project instructions for work on this repository |
 | `README.md` | The purpose of the repository, the file map, and the installation steps |
 | `LICENSE.md` | The full text of the CC0 1.0 license |
 
