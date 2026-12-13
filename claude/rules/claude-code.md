@@ -27,6 +27,12 @@ non-commercial code.
   pull request, without asking.
 - Ask before: pushing to `main`, force-pushing, merging a pull request, deploying, destructive
   commands or data operations, rewriting git history, or creating anything that costs money.
+- Open an issue for a problem outside the current task only if it is one of these: wrong
+  behaviour that a user can meet, a security or privacy risk, data loss, or a dependency
+  update that needs other changes. For any other problem, give the reason in your reply and
+  do not open an issue. If you are not sure, ask me.
+- In the issue, state what you found and where. Then add **Branch**, **Scope**, **Tests**, and
+  **Done when**. Link the comment that the finding came from, if there is one.
 - After a merge, do these steps without asking:
   1. Pull `main` in the main checkout.
   2. Archive the review sessions.
@@ -47,11 +53,11 @@ non-commercial code.
   Do not post inline comments. Include the focus, commit SHA, verdict, findings marked
   blocking or non-blocking with `file:line` links, and anything not checked.
 - The author fixes each blocking finding or asks me to waive it, and replies to the others.
-  For a finding that the pull request did not cause or worsen, the author opens an issue and
-  links it. Such a finding blocks only if it is a security or data-loss risk.
+  A finding that the pull request did not cause or worsen blocks only if it is a security or
+  data-loss risk. Open an issue for it only as "Workflow" allows, and link it in the reply.
 - After a fix, the same reviewer checks it and edits its comment by ID. Repeat both reviews
   if the new commits do more than fix findings.
-- In my repositories, post reviews and replies and open these issues without asking.
+- In my repositories, post reviews and replies, and open the allowed issues, without asking.
 
 ## Languages and typing
 - Prefer strictly typed languages, such as TypeScript and Rust. Ask before using another.
